@@ -1,0 +1,25 @@
+[project]
+name = "qwen3-poetry-generation"
+version = "0.1.0"
+description = "Fine-tune a minimal Qwen3 model on Tang poetry with uv"
+readme = "README.md"
+authors = [
+    { email = "1605728334@qq.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.7.0",
+    "datasets>=3.6.0",
+    "peft>=0.15.2",
+    "torch>=2.4.0",
+    "transformers>=4.51.0",
+]
+
+[project.scripts]
+qwen3-poetry-generation = "qwen3_poetry_generation.cli:main"
+train-qwen3-poetry = "qwen3_poetry_generation.train:main"
+generate-qwen3-poetry = "qwen3_poetry_generation.generate:main"
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
